@@ -1,5 +1,5 @@
 /* Simpan paparan sahaja supaya app dibuka cepat. Data sentiasa diambil terus dari Google Sheet. */
-var SIMPAN = 'masarif-1', FAIL = ['./', 'sambungan.js', 'manifest.webmanifest', 'ikon-192.png'];
+var SIMPAN = 'masarif-2', FAIL = ['./', 'sambungan.js', 'manifest.webmanifest', 'ikon-192.png'];
 self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(caches.open(SIMPAN).then(function (c) { return c.addAll(FAIL); })); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return n.indexOf('masarif-') === 0 && n !== SIMPAN; }).map(function (n) { return caches.delete(n); })); }).then(function () { return self.clients.claim(); }));
