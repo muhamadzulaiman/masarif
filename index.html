@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f3d33">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Masarif">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="preconnect" href="https://script.google.com">
+<script src="sambungan.js"></script>
+<title>Daftarul Masarif</title>
+<style>
+:root{--g:#0f3d33;--g2:#2f6b5c;--e:#c9a04e;--e2:#84621f;--k:#f8f3e6;--p:#fffdf8;--t:#1d2b27;--m:#5f6b66;--l:#e6dec9;--a:#a63d2f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--k);color:var(--t);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+header button:focus-visible{outline-color:var(--e)}h3:focus{outline:0}
+.w{max-width:520px;margin:0 auto}
+header{background:var(--g);color:var(--k)}
+header .w{display:flex;align-items:center;gap:14px;padding:14px 18px calc(14px)}
+header .w>svg{width:74px;height:62px;flex:none}
+header .s{flex:1;min-width:0}
+header .s small{display:block;color:#d9c08c;font-size:14px}
+header .s b{font:600 20px Georgia,"Times New Roman",serif}
+.gear{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+main{padding:16px 18px 110px}
+.bln{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.bln b{font:600 19px Georgia,serif}
+.bln button{width:44px;height:44px;font-size:26px;text-align:center;color:var(--g)}
+.bln button:disabled{opacity:.2}
+.neg{color:var(--a)!important}
+.besar{overflow-wrap:anywhere;font:600 clamp(30px,11.2vw,44px)/1.1 Georgia,serif;color:var(--g);letter-spacing:-.5px;margin:2px 0 6px}
+.kecil{color:var(--m);font-size:14px}
+h2{font:600 18px Georgia,serif;margin:28px 0 8px;color:var(--g)}
+.bar{margin:12px 0}
+.bar .n{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:4px}
+.bar i{display:block;height:12px;background:var(--g2);border-radius:0 6px 6px 0;min-width:3px}
+.sen{background:var(--p);border:1px solid var(--l);border-radius:14px;overflow:hidden}
+.b{display:flex;align-items:center;min-height:58px;border-top:1px solid var(--l)}
+.b:first-child{border-top:0}
+.b .isi{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:9px 14px 9px 14px;min-height:58px;width:100%}
+.b .tick+.isi{padding-left:2px}
+.b .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.b .nm small{display:block;color:var(--m);font-size:13px}
+.b .rm{white-space:nowrap;font-weight:600}
+.rm.in{color:#1c7a4f}.rm.ko{color:var(--e2);font-weight:500}
+.tick{width:54px;height:58px;display:grid;place-items:center;flex:none}
+.tick span{width:28px;height:28px;border-radius:50%;border:2px solid #768680;display:grid;place-items:center;color:transparent;font-size:16px;font-weight:700}
+.tick[aria-pressed=true] span{background:var(--g);border-color:var(--g);color:var(--k)}
+.dua{display:flex;gap:10px;margin:14px 0}
+.btn{display:block;width:100%;text-align:center;padding:13px 14px;border-radius:12px;background:var(--g);color:var(--k);font-weight:600;min-height:48px}
+.btn.g{background:none;border:1.5px solid var(--g);color:var(--g)}
+.btn.a{background:none;color:var(--a);font-weight:500}
+#bl{padding:13px 5px;font-size:15px}
+.btn:disabled{opacity:.5}
+.kos{padding:20px 14px;color:var(--m);text-align:center}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--p);border-top:1px solid var(--l);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav .w{display:flex}
+nav button{flex:1;text-align:center;font-size:12.5px;color:var(--m);padding:9px 0 8px;min-height:58px}
+nav svg{display:block;margin:0 auto 3px;width:23px;height:23px}
+nav button[aria-current=page]{color:var(--g);font-weight:700}
+svg.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.car .p{display:none}
+@media(max-width:359px){.car .p{display:inline}.car .j{display:none}}
+.car{display:flex;align-items:flex-end;gap:4px;height:150px;margin-top:12px}
+.car button{min-width:0;overflow:hidden;flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:11.5px;color:var(--m)}
+.car i{display:block;background:var(--g2);border-radius:4px 4px 0 0;margin-bottom:5px}
+.car .on i{background:var(--e)}.car .on{color:var(--t);font-weight:700}
+#tirai{position:fixed;inset:0;background:rgba(10,30,25,.5);z-index:9;display:flex;align-items:flex-end}
+#kertas{background:var(--p);width:100%;max-width:520px;margin:0 auto;border-radius:20px 20px 0 0;padding:20px 18px 0;max-height:92vh;max-height:92dvh;overflow:auto}
+.atas{display:flex;align-items:flex-start;gap:12px}.atas h3{flex:1;min-width:0;overflow-wrap:anywhere}.atas button{color:var(--m);font-weight:600;min-height:44px;padding:0 4px;margin-top:-8px}
+#kertas{scroll-padding-bottom:110px}
+#tirai:not([hidden])~#pesan{bottom:auto;top:12px}
+.kaki{position:sticky;bottom:0;background:var(--p);padding:8px 0 calc(14px + env(safe-area-inset-bottom))}.kaki .salah{margin:0 0 6px;min-height:0}.kaki .dua{margin:0}
+.btn.sah{background:var(--a);color:#fff}
+#kertas h3{font:600 21px Georgia,serif;margin:0 0 14px;color:var(--g)}
+label{display:block;font-size:14px;color:var(--m);margin:12px 0 5px}
+input:not([type=checkbox]){width:100%;height:50px;border:1.5px solid #8a8468;border-radius:11px;background:#fff;padding:0 13px;font-size:17px;color:var(--t)}
+.jm{display:flex;gap:8px}.jm button{width:54px;border:1.5px solid var(--g);border-radius:11px;text-align:center;font-size:24px;color:var(--g)}
+.jum{font-size:14px;color:var(--e2);margin-top:4px}.jum:empty{display:none}
+.cek{display:flex;gap:11px;align-items:center;color:var(--t);font-size:16px;min-height:46px}
+.cek input{width:23px;height:23px;accent-color:var(--g);flex:none}
+.cip{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.cip button{padding:9px 14px;border:1px solid #8a8468;border-radius:20px;font-size:15px;min-height:42px}
+.salah{color:var(--a);font-size:15px;min-height:22px;margin:10px 0 6px}
+details{margin-top:24px}summary{padding:12px 0;color:var(--g);font-weight:600;cursor:pointer}
+#pintu{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:24px;text-align:center;max-width:400px;margin:0 auto}
+#pintu svg{width:min(290px,78vw);margin:0 auto 18px;display:block}
+#pintu input{text-align:center;letter-spacing:10px;font-size:25px;height:58px}
+#pesan{position:fixed;left:18px;right:18px;bottom:88px;max-width:484px;margin:0 auto;background:var(--t);color:#fff;padding:13px 16px;border-radius:12px;z-index:20;display:flex;align-items:center;justify-content:center;gap:14px}
+#pesan button{color:#f0cf8a;font-weight:700;min-height:44px;padding:0 8px;margin:-10px 0}
+@media(prefers-reduced-motion:no-preference){.bar i,.car i{transition:width .35s,height .35s}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="h0" d="m-97 205l-3-16q50-26 98-67 48-42 86-90 65-83 112-162 46-78 93-137 31-39 73-69 42-31 94-31 26 0 53 9-21 65-64 98-35-2-64 12-29 14-51 34-21 19-35 34-34 37-63 84-28 47-62 100-35 52-89 106-14 14-41 36-28 21-64 38-35 18-73 21zm245-753q-7 0-18-3-31-10-49-31-18-20-18-41 0-17 9-31 9-14 16-23l36-47 6 0q8 27 32 43 25 16 50 21l67-90 6 0q8 26 30 40 22 14 47 19 17 4 17 17 0 8-7 18l-49 70q-9 12-21 12-7 0-18-3-24-9-42-23-18-13-27-26l-46 66q-9 12-21 12zm5 517q4-15 15-39 12-25 28-53 15-28 32-55 16-27 29-47 47-73 85-107 39-35 70-46 32-10 58-10 27 0 48 8 20 7 28 7 4 30-4 59-7 29-20 50-12 20-23 26-5 0-23-5-18-5-42-5-40 0-84 22-45 22-87 86-24 36-51 68-28 33-59 41zm519-836q-4 0-8-1-5 0-10-1-40-11-60-33-19-23-19-44 0-18 9-32 10-15 17-24l37-48 5 0q15 26 36 42 21 16 54 23 18 3 18 15 0 7-8 18l-50 73q-5 7-9 9-5 3-12 3zm-173 629q0-7 5-25 4-18 11-40 7-22 15-41 8-20 16-29l2 0q43 0 81-23 17-10 27-22 11-13 11-26 0-10-11-19-13 8-28 12-14 4-28 4-30 0-51-19-21-18-21-59l54-153q5-4 16-10 12-7 31-7 33 0 53 24 20 24 29 59 9 35 9 69 0 58-19 117-19 59-54 104-28 37-65 60-37 24-81 24zm249 252l-8-26 109-58q49-26 73-46 25-19 34-32 9-14 9-20 0-15-16-34-16-20-44-34-16-9-35-16-20-6-43-7l32-158q48 5 78 22 39 21 57 57 19 35 19 74 0 45-20 104-20 58-52 108-12 19-21 28-9 10-20 14-12 3-32 6z"/><path id="h1" d="m813-604q-4 0-9 0-4-1-9-2-40-11-59-34-20-22-20-43 0-18 10-33 9-14 16-23l37-48 5 0q15 26 36 42 21 16 54 23 18 3 18 15 0 7-8 18l-50 73q-5 7-10 10-4 2-11 2zm-490 604q-54 0-103-6-50-6-88-24-38-17-60-50-22-32-22-85 0-31 7-75 7-44 12-84l31 0q-5 42 0 65 4 23 18 44 21 30 82 47 60 16 167 16 74 0 165-8 91-7 177-26-8-11-11-24-4-13-4-27 0-26 15-62 15-36 40-71 25-34 55-58 29-23 59-23 39 0 57 23 17 22 18 57 1 25-8 55-8 29-24 57-15 25-34 48-13 34-24 49-10 14-17 21-39 39-96 66-57 27-125 43-69 17-142 24-74 8-145 8zm415-286q3 18 24 41 20 23 65 28 19-12 35-28 16-16 23-30 0-11-5-27-4-16-16-29-11-13-33-14-24-2-53 13-28 15-40 46zm219 619q-7 0-18-3-31-10-49-30-18-21-18-42 0-17 9-31 9-14 16-23l36-47 6 0q8 27 33 43 24 16 49 21l67-90 6 0q8 26 30 40 22 14 47 19 17 4 17 17 0 8-7 18l-49 70q-9 12-21 12-7 0-18-3-24-9-42-22-18-14-27-27l-46 66q-9 12-21 12zm-116-465q-51 0-89-28l78-57q16 13 42 13 27 0 58-12 32-12 60-31 15-11 18-19 4-8 4-24 0-22-2-47-1-25-1-57 0-27 11-64 11-37 43-80l17 6 0 117q0 55-6 85-6 29-16 49-12 25-25 43-13 19-26 32-33 33-77 54-45 20-89 20zm77 139l-8-26 64-37q45-26 75-48 30-22 49-41 31-32 43-63 12-31 22-69l24-88 29 6-27 133q-19 91-40 134-21 43-44 63-13 12-25 17-11 4-28 6zm524-7l-2 0q-43 0-67-38-24-37-32-108-6-53-5-118 0-65 3-137 3-58 5-92 1-34 4-57 3-22 10-45l34-115 17 3-11 397q-1 51 4 90 4 40 24 62 19 23 61 23l2 0q3 20-2 47-5 28-16 52-11 25-29 36zm0 0q2-15 9-42 7-27 17-54 11-26 21-39l2 0q36 0 67-25 30-24 58-69l15 0q20 21 50 34 68-133 125-186 58-53 105-53 33 0 55 22 22 23 22 59 0 37-15 79-15 41-37 77-41 68-104 103-64 36-129 36-33 0-62-13-29-13-50-35-29 48-69 77-40 29-78 29zm439-339q-32 0-65 23-34 23-63 58-29 35-47 71 22 5 46 5 32 0 69-10 37-10 70-31 33-21 54-53 0-32-20-48-20-15-44-15zm-178 281q-4-14 1-30 6-16 17-18 79-15 136-36 57-22 103-54 46-32 90-78 20-21 37-36 17-15 33-19 15-27 40-41 25-15 48-15 26 10 48 30 23 20 23 46 0 21-11 43-11 21-26 39-14 18-25 31-24-17-47-28-24-10-49-10-18 0-37 6-18 7-38 22-87 65-150 96-64 32-110 42-47 10-83 10zm417-271q0-29 8-48 8-19 18-39 11-19 19-49 8-30 8-79l0-157q0-66 7-103 6-36 16-70l22-79 21 3-8 339q-1 45-9 75-7 31-16 52-9 20-16 36-6 15-6 30 0 22 24 33-2 17-17 31-15 15-35 22-19 7-36 3zm309 248l0-374q0-34 2-57 2-24 7-45 5-21 16-46 10-25 28-61l16 5-5 334q-1 70-13 131-12 60-32 113z"/></defs></svg>
+<div id="pintu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="150 50 724 910" role="img" aria-label="Daftarul Masarif, Nurwani Yusrina"><g transform="translate(0 -40)"><use href="#h0" fill="#0f3d33" transform="translate(464.649 415.269) scale(0.296)"/><use href="#h1" fill="#0f3d33" transform="translate(152.906 657.377) scale(0.281)"/><path fill="#c9a04e" d="M842 770 C700 716 560 742 440 772 C340 797 250 800 168 762 C250 822 350 826 450 800 C580 766 700 748 842 770 Z"/><g fill="#0f3d33" transform="translate(258.911 905.585) scale(0.304)"><path id="h2" d="m75-161q27 0 46 11 19 10 30 28 10 18 10 40 0 16-4 31-5 15-15 26-10 12-27 19-17 7-43 7l-61 0q-1-1-1-4 0-2 1-3 1 0 5-1 4 0 8-1 4-1 4-2 1-3 1-8 0-5 0-10l0-104q0-6 0-11 0-5-1-8 0-1-4-2-4-1-8-1-4 0-5 0-1-2-1-4 0-2 1-4 7 1 15 1 7 1 14 1 7 0 17-1 10 0 18 0zm-24 29l0 104q0 2 0 6 0 4 0 7 1 4 1 5 2 2 7 2 6 1 13 1 18 0 32-7 15-8 24-23 9-16 9-39 0-21-6-36-5-14-15-23-10-9-22-14-12-4-25-4-2 0-6 0-4 1-7 1-4 0-4 2-1 2-1 6 0 4 0 9 0 1 0 1 0 1 0 2zm181 26q7 0 13 4 6 4 10 12 4 8 4 17l0 50q0 5 1 8 2 4 6 4 4 0 6-2 2-1 2-1 1 0 1 0 0 1 0 2 0 2-1 4-2 2-5 4-3 2-7 4-4 2-6 2-6 0-10-6-4-5-5-10-1 0-5 3-3 3-8 6-5 3-9 5-5 2-8 2-12 0-21-8-8-8-8-20 0-8 4-13 4-5 8-7 8-2 16-5 9-3 16-6 8-3 11-4 2-1 3-2 0-1 0-4l0-7q0-5-2-11-3-5-8-9-5-3-11-3-6 0-9 4-3 4-4 11-2 12-12 12-4 0-6-4-2-3-2-6 0-1 0-3 1-3 2-3 4-4 10-9 8-5 16-8 9-3 18-3zm-13 95q4 0 9-2 5-2 9-5 3-2 3-3l0-33q-4 1-12 3-7 3-10 4-7 2-11 7-5 5-5 12 0 6 5 12 5 5 12 5zm125-159q6 0 7 0 2 1 5 3 0 1 1 3 1 2 1 4 0 6-4 8-3 1-6 1-2 0-3-1-2 0-4-1-2-1-3-2-2-1-4-1-6 0-10 6-4 6-4 18l0 30 30 0q0 0 0 2 0 0 0 0 0 4-3 8l-27 0 0 64q0 5 1 10 0 5 1 8 0 1 4 2 3 1 7 1 4 1 5 1 1 1 1 3 0 3-1 4-7-1-14-1-6 0-13 0-7 0-13 0-5 0-13 1-1-1-1-4 0-2 1-3 2 0 5-1 4 0 7-1 3-1 3-2 2-3 2-8 0-5 0-10l0-64-14 0q-1 0-1-1-1-1-1-1 0-1 2-3 2-2 3-3 2-2 2-2l9 0 0-5q0-13 4-25 4-11 11-20 7-8 14-13 7-5 13-5zm48 64l32 0q1 0 1 3 0 4-3 7l-30 0 0 64q0 20 16 20 6 0 10-2 5-2 6-3 1 0 1 1 0 3-1 4-2 2-5 6-4 3-9 5-5 3-11 3-6 0-12-2-6-3-10-8-3-6-3-17l0-71-15 0q0 0-1 0 0-1 0-2 0 0 2-2 1-2 3-4 1-2 1-2l10 0 0-15q2-3 5-6 4-4 7-7 2-3 2-3 2-1 3-1 1 0 1 0zm96 0q7 0 13 4 6 4 10 12 3 8 3 17l0 50q0 5 2 8 2 4 6 4 4 0 6-2 2-1 2-1 0 0 1 0 0 1 0 2 0 2-1 4-2 2-5 4-3 2-7 4-4 2-6 2-6 0-10-6-4-5-5-10-1 0-5 3-4 3-8 6-5 3-10 5-4 2-8 2-12 0-20-8-8-8-8-20 0-8 4-13 4-5 8-7 7-2 16-5 8-3 16-6 8-3 11-4 2-1 3-2 0-1 0-4l0-7q0-5-3-11-3-5-7-9-5-3-11-3-6 0-9 4-3 4-4 11-3 12-12 12-4 0-6-4-2-3-2-6 0-1 0-3 1-3 2-3 3-4 10-9 7-5 16-8 9-3 18-3zm-13 95q4 0 9-2 5-2 8-5 4-2 4-3l0-33q-5 1-12 3-7 3-11 4-6 2-11 7-4 5-4 12 0 6 5 12 5 5 12 5zm133-96q5 0 9 2 4 3 6 5 1 2 1 3 0 2 0 4 0 7-3 10-3 3-5 3-3 0-5-2-2-2-4-3-2-1-4-2-2-1-5-1-6 0-10 4-4 5-7 10-3 5-3 8l0 38q0 5 0 10 0 5 2 8 0 1 4 2 5 1 10 1 5 1 6 1 1 1 1 3 1 3-1 4-7-1-15-1-7 0-15 0-7 0-13 0-7 0-14 1-1-1-1-4 0-2 1-3 1 0 5-1 4 0 7-1 3-1 3-2 1-3 1-8 1-5 1-10l0-46q0-2-1-6 0-4-1-6 0-3-4-4-4 0-7-1-3 0-5 0 0 0 0-3 0-2 0-3 10-1 19-4 9-3 16-7 1 0 2 2 1 2 1 2 0 1 0 6-1 5-1 10-1 6-1 7 0 1 1 1 0 0 0 0 3-6 7-12 5-6 11-10 5-5 11-5zm105 29q0 0 0-1 0-3-1-6 0-4-1-6-2-4-7-5-4 0-7 0 0-1 0-3-1-3 0-3 10-1 19-2 8-2 15-4 1 0 1 3 1 3 1 3-1 2-1 6 0 5 0 10l0 52q0 2 0 7 0 6 1 11 1 3 6 4 5 0 7 0 2 0 2 0 0 1 0 2 0 1 0 1 0 1 0 2 0 2-2 2-6 0-13 2-7 2-13 3-5 2-5 2-1 0-2-1 0-2 0-3l0-11q0-1-1-1 0 0 0 0-3 3-9 7-5 4-12 6-7 3-13 3-10 0-16-5-6-5-9-12-3-7-5-16-1-8-1-16l0-31q0-2 0-6 0-4-2-7-1-4-6-5-5 0-7 0-1-1-1-3 0-3 1-3 9-1 18-2 8-2 15-4 1 0 2 2 1 2 1 4-1 1-2 6 0 5 0 10l0 36q0 20 6 29 6 9 18 9 6 0 11-2 5-2 8-6 4-3 4-6zm62-58q0-3 0-7-1-4-1-6-2-3-6-3-4-1-9-1-1 0-1-3 0-4 1-4 9-1 18-3 9-3 17-7 0 0 1 2 1 1 1 2 0 0-1 6-1 6-1 16l0 116q0 5 0 10 0 5 1 8 0 1 3 2 4 1 7 1 4 1 5 1 1 1 1 3 0 3-1 4-7-1-13-1-6 0-13 0-7 0-13 0-5 0-13 1-1-1-1-4 1-2 1-3 2 0 5-1 4 0 7-1 3-1 4-2 0-3 1-8 0-5 0-10zm153-24q6 0 11-1 5 0 9-1 1 5 5 15 5 10 10 24 6 13 12 29 7 15 13 30 6 15 12 28 0 1 0 1 1 0 2-1 7-19 12-34 6-14 12-29 6-15 13-33 2-6 5-13 2-7 4-11 2-6 2-6 12 1 19 1 7 0 15 0 8 0 12-1 0 1 1 4 0 4 0 4-2 0-6 0-3 0-7 2-4 0-4 2-1 2-1 4-1 3-1 5 1 7 1 19 0 13 1 29 0 16 0 31 1 16 1 28 0 7 1 13 0 6 2 11 1 1 4 2 4 1 8 1 4 1 5 1 1 2 1 4 0 2 0 3-8-1-15-1-7 0-15 0-8 0-14 0-6 0-15 1 0-1-1-3 0-3 1-4 1 0 5-1 3 0 6-1 4 0 5-1 1-1 2-4 0-4 0-6 0-3 0-7 0-5 0-8-1-17-1-34-1-16-1-33-1-17-1-37 0-1-1-3-1-2-2-2 0 0-1 2-8 19-14 35-6 16-12 31-6 15-12 30-6 15-14 33 0 1-2 4-2 3-3 6-2 2-4 2 0 1-1 0-1 0-1 0l-59-142q-1 16-1 32-1 18-1 34 0 16-1 28 0 13-1 21 0 8 0 9 0 2 0 4 1 2 1 3 1 2 5 3 5 1 9 1 5 1 6 1 1 1 1 4-1 2-1 3-7-1-13-1-5 0-13 0-8 0-14 0-6 0-14 1-1-1-1-3 0-3 1-4 1 0 6-1 4 0 8-1 5-1 5-3 2-2 3-5 0-3 1-7 0-22 1-42 1-21 1-37 0-16 0-26 1-10 1-12 0-2 0-5-1-3-1-5-1-1-4-2-4-1-8-2-4 0-5 0-1 0-1-4 0-3 1-4 5 1 9 1 4 0 7 0 3 1 9 1zm238 54q8 0 14 4 6 4 10 12 3 8 3 17l0 50q0 5 2 8 2 4 6 4 3 0 5-2 2-1 3-1 0 0 1 0 0 1 0 2 0 2-2 4-1 2-4 4-4 2-7 4-4 2-7 2-5 0-9-6-4-5-5-10-2 0-5 3-4 3-9 6-4 3-9 5-5 2-8 2-12 0-20-8-8-8-8-20 0-8 4-13 4-5 8-7 7-2 16-5 8-3 16-6 7-3 11-4 2-1 2-2 1-1 1-4l0-7q0-5-3-11-3-5-8-9-4-3-10-3-6 0-10 4-2 4-4 11-2 12-11 12-4 0-6-4-3-3-3-6 0-1 1-3 1-3 1-3 4-4 11-9 7-5 16-8 9-3 17-3zm-12 95q4 0 9-2 5-2 8-5 4-2 4-3l0-33q-5 1-12 3-7 3-11 4-6 2-11 7-4 5-4 12 0 6 5 12 4 5 12 5zm106-96q8 0 12 1 5 2 13 2 1 6 2 13 1 8 1 14 0 1-2 1-1 0-2 0-2 0-2-1-2-4-5-9-3-6-7-9-4-4-9-4-9 0-13 4-4 5-4 11 0 6 3 10 3 4 8 7 5 3 10 6 5 3 12 7 7 4 11 10 5 5 5 13 0 10-5 17-6 8-14 12-8 5-18 5-9 0-15-2-6-1-14-3-1-3-2-8-1-4-2-9 0-5 0-8 2-2 4-2 1 0 2 1 2 5 5 10 4 6 10 9 5 4 12 4 7 0 12-5 5-4 5-13 0-7-4-12-5-5-11-8-7-4-14-8-8-4-13-10-6-6-6-16 0-9 5-16 5-7 13-10 8-4 17-4zm102 1q6 0 13 4 6 4 9 12 4 8 4 17l0 50q0 5 2 8 2 4 6 4 3 0 5-2 2-1 3-1 0 0 0 0 1 1 1 2 0 2-1 4-2 2-5 4-4 2-7 4-4 2-7 2-5 0-9-6-4-5-6-10 0 0-4 3-4 3-8 6-5 3-10 5-4 2-8 2-12 0-20-8-8-8-8-20 0-8 4-13 4-5 8-7 7-2 16-5 8-3 16-6 7-3 11-4 2-1 2-2 1-1 1-4l0-7q0-5-3-11-3-5-7-9-5-3-11-3-7 0-9 4-4 4-5 11-2 12-11 12-4 0-6-4-2-3-2-6 0-1 0-3 0-3 1-3 4-4 11-9 7-5 16-8 9-3 18-3zm-14 95q5 0 10-2 5-2 8-5 4-2 4-3l0-33q-5 1-12 3-8 3-11 4-7 2-11 7-4 5-4 12 0 6 5 12 5 5 11 5zm134-96q4 0 9 2 4 3 6 5 0 2 1 3 0 2 0 4 0 7-3 10-3 3-5 3-3 0-5-2-3-2-5-3-1-1-3-2-2-1-5-1-6 0-10 4-4 5-7 10-3 5-3 8l0 38q0 5 0 10 0 5 1 8 1 1 5 2 5 1 10 1 5 1 6 1 1 1 1 3 0 3-1 4-7-1-15-1-8 0-15 0-7 0-14 0-6 0-14 1 0-1 0-4 0-2 0-3 2 0 6-1 3 0 6-1 4-1 4-2 1-3 1-8 0-5 0-10l0-46q0-2 0-6 0-4-1-6-1-3-4-4-4 0-7-1-4 0-5 0 0 0 0-3 0-2 0-3 10-1 19-4 9-3 16-7 1 0 2 2 1 2 1 2 0 1-1 6 0 5-1 10 0 6 0 7 0 1 0 1 1 0 1 0 3-6 7-12 5-6 10-10 6-5 12-5zm40-38q0-5 4-8 3-4 8-4 5 0 9 4 3 3 3 8 0 5-3 9-4 4-9 4-5 0-8-4-4-4-4-9zm24 117q0 5 0 10 0 5 1 8 0 1 3 2 4 1 7 1 3 1 5 1 1 1 1 3 0 3-1 4-8-1-13-1-6 0-13 0-7 0-13 0-5 0-13 1-1-1-1-4 0-2 1-3 2 0 5-1 4 0 7-1 3-1 4-2 0-3 1-8 0-5 0-10l0-46q0-2 0-6-1-4-1-6-1-3-5-4-3 0-7-1-3 0-4 0 0 0-1-3 0-2 1-3 9-1 18-4 9-3 16-7 2 0 2 2 1 2 1 2 0 1 0 5-1 3-1 7 0 3 0 4zm87-142q5 0 7 0 2 1 4 3 1 1 2 3 1 2 1 4 0 6-4 8-3 1-6 1-2 0-3-1-2 0-4-1-2-1-4-2-1-1-3-1-6 0-10 6-4 6-4 18l0 30 29 0q1 0 1 2 0 0 0 0 0 4-3 8l-27 0 0 64q0 5 0 10 1 5 1 8 1 1 4 2 4 1 8 1 4 1 5 1 1 1 1 3 0 3-1 4-7-1-14-1-6 0-13 0-7 0-13 0-5 0-13 1-1-1-1-4 0-2 1-3 2 0 5-1 3 0 7-1 3-1 3-2 1-3 1-8 0-5 0-10l0-64-14 0q0 0 0-1-1-1-1-1 0-1 2-3 1-2 3-3 2-2 2-2l8 0 0-5q0-13 5-25 4-11 11-20 7-8 14-13 7-5 13-5z"/></g><g fill="#94702a" transform="translate(370.465 979.299) scale(0.164)"><path id="h3" d="m35-161q5 0 11 0 5 0 8-1 3 6 12 17 8 10 19 24 11 13 23 27 11 14 22 28 11 14 19 26l0-93q0-7 0-10 0-4-2-7-1-1-5-2-4-2-8-2-4-1-6-1-1-1-1-3 1-3 1-4 7 0 13 1 7 0 15 0 6 0 9 0 4 0 8 0 3-1 9-1 0 1 1 3 0 2-1 4-2 0-6 1-4 0-8 1-4 1-5 3-2 3-2 6-1 4-1 11l0 99q0 7 0 12 0 6 1 10 0 5 0 12 0 1-1 1-2 0-2 0-1 0-4-1-2-1-5-4l-106-135 0 111q0 6 0 10 1 4 2 7 1 1 5 2 3 1 7 2 5 1 7 1 0 1 0 3 0 3 0 4-7-1-14-1-6 0-14 0-5 0-9 0-4 0-8 0-3 0-9 1 0-1-1-3 0-2 1-4 2 0 6-1 4-1 8-2 4-1 5-2 2-3 2-6 1-4 1-11l0-106q0-7-1-10 0-4-2-6-1-2-5-3-4-1-8-2-4 0-6 0-1-2-1-4 1-2 1-3 8 0 14 0 5 1 11 1zm235 83q0 0 0-1 0-3 0-6-1-4-2-6-2-4-6-5-5 0-8 0 0-1 0-3 0-3 0-3 10-1 18-2 9-2 16-4 1 0 2 3 0 3 0 3 0 2-1 6 0 5 0 10l0 52q0 2 0 7 0 6 1 11 1 3 6 4 5 0 7 0 1 0 2 0 0 1 0 2 1 1 1 1 0 1-1 2-1 2-1 2-7 0-14 2-8 2-13 3-5 2-5 2-1 0-2-1 0-2 0-3l0-11q0-1 0-1-1 0-1 0-3 3-9 7-6 4-12 6-7 3-13 3-10 0-16-5-6-5-9-12-4-7-5-16-1-8-1-16l0-31q0-2 0-6 0-4-2-7-2-4-6-5-5 0-8 0 0-1 0-3 0-3 0-3 10-1 19-2 9-2 15-4 1 0 2 2 1 2 1 4-1 1-1 6-1 5-1 10l0 36q0 20 6 29 6 9 19 9 5 0 10-2 5-2 8-6 4-3 4-6zm114-29q5 0 9 2 4 3 6 5 1 2 1 3 0 2 0 4 0 7-3 10-3 3-5 3-3 0-5-2-2-2-4-3-2-1-4-2-2-1-5-1-6 0-10 4-4 5-7 10-3 5-3 8l0 38q0 5 0 10 0 5 2 8 0 1 4 2 5 1 10 1 5 1 6 1 1 1 1 3 1 3-1 4-7-1-15-1-7 0-15 0-7 0-13 0-7 0-14 1-1-1-1-4 0-2 1-3 1 0 5-1 4 0 7-1 3-1 3-2 1-3 1-8 1-5 1-10l0-46q0-2-1-6 0-4-1-6 0-3-4-4-4 0-7-1-3 0-5 0 0 0 0-3 0-2 0-3 10-1 19-4 9-3 16-7 1 0 2 2 1 2 1 2 0 1 0 6-1 5-1 10-1 6-1 7 0 1 1 1 0 0 0 0 3-6 7-12 5-6 11-10 5-5 11-5zm44 3q7 0 12 0 6-1 13-1 0 1 0 4 0 3-1 3-1 0-4 0-3 1-5 2-3 1-3 4 0 0 1 4 3 5 9 20 6 15 16 40 10-24 15-37 5-13 5-15 0-1-2-5-1-5-4-8-2-3-5-4-3-1-5-1-2 0-2-3 0-3 2-4 4 0 8 1 3 0 6 0 3 0 8 0 7 0 12 0 6-1 13-1 1 1 1 4 0 2-1 3-12 0-12 8 0 1 0 2 2 5 7 19 6 14 16 40 7-18 13-33 5-14 8-22 1-2 1-4 0-1 0-2 0-3-2-5-3-1-6-2-4-1-6-1-1 0-1-3 0-3 1-4 5 0 8 1 2 0 5 0 3 0 8 0 7 0 11 0 4-1 11-1 1 1 1 3 0 3-2 4 0 0-4 1-3 1-7 2-3 2-5 6-7 17-12 30-6 14-11 27-5 14-13 30 0 2-2 3-1 2-2 2-3 0-4-1l-26-71-27 67q0 0-2 3-2 2-4 2-2 0-2-1-6-14-11-26-4-11-9-22-4-10-9-22-5-11-11-24-1-4-6-5-5-1-7-1 0-1 0-4 0-2 0-3 8 0 12 1 5 0 12 0zm210-2q7 0 13 4 7 4 10 12 4 8 4 17l0 50q0 5 2 8 1 4 5 4 4 0 6-2 2-1 2-1 1 0 1 0 1 1 1 2 0 2-2 4-1 2-5 4-3 2-7 4-3 2-6 2-5 0-9-6-5-5-6-10-1 0-4 3-4 3-9 6-4 3-9 5-5 2-8 2-12 0-20-8-9-8-9-20 0-8 5-13 4-5 8-7 7-2 15-5 9-3 16-6 8-3 12-4 2-1 2-2 0-1 0-4l0-7q0-5-2-11-3-5-8-9-4-3-10-3-7 0-10 4-3 4-4 11-2 12-12 12-4 0-6-4-2-3-2-6 0-1 1-3 0-3 1-3 4-4 11-9 7-5 16-8 9-3 17-3zm-13 95q5 0 9-2 6-2 9-5 3-2 3-3l0-33q-4 1-12 3-7 3-10 4-7 2-11 7-4 5-4 12 0 6 5 12 4 5 11 5zm138-96q13 0 20 5 7 6 9 18 3 11 3 29l0 27q0 5 0 10 0 5 1 8 0 1 4 2 3 1 6 1 4 1 5 1 1 1 1 3 0 3-1 4-7-1-13-1-6 0-13 0-7 0-13 0-5 0-13 1-1-1-1-4 0-2 1-3 2 0 5-1 4 0 7-1 3-1 4-2 1-3 1-8 0-5 0-10l0-25q0-15-2-24-2-8-7-12-5-4-15-4-4 0-10 3-5 3-9 6-4 4-4 5l0 51q0 5 0 10 0 5 1 8 0 1 4 2 3 1 6 1 4 1 5 1 1 1 1 3 0 3-1 4-7-1-13-1-6 0-13 0-7 0-13 0-5 0-13 1-1-1-1-4 0-2 1-3 2 0 5-1 4 0 7-1 3-1 4-2 1-3 1-8 0-5 0-10l0-45q0-2 0-7 0-4-1-6-1-3-5-4-3 0-6-1-4 0-5 0 0 0-1-3 0-2 1-3 9-1 19-4 8-3 16-7 1 0 2 2 0 2 0 2 0 1 0 4 0 4-1 6 0 4 0 4 0 2 1 2 0 0 0-1 3-3 8-7 6-4 13-8 7-3 12-3zm72-38q0-5 4-8 3-4 8-4 5 0 9 4 4 3 4 8 0 5-4 9-4 4-9 4-5 0-8-4-4-4-4-9zm23 117q0 5 1 10 0 5 1 8 0 1 3 2 3 1 7 1 4 1 5 1 1 1 1 3 0 3-1 4-7-1-13-1-6 0-13 0-7 0-13 0-6 0-13 1-1-1-1-4 0-2 1-3 1 0 5-1 4 0 7-1 3-1 3-2 2-3 2-8 0-5 0-10l0-46q0-2 0-6 0-4-2-6 0-3-4-4-3 0-7-1-3 0-4 0-1 0-1-3 0-2 1-3 9-1 18-4 9-3 17-7 0 0 1 2 1 2 1 2 0 1 0 5-1 3-1 7-1 3-1 4zm159 0l0-37q0-3-2-7-5-10-9-17-4-7-8-14-4-6-8-14-4-7-10-17-4-6-7-10-4-4-9-7-3-2-7-3-4 0-7 0 0 0 0-4 0-2 0-4 10 1 16 1 6 1 15 1 9 0 17-1 7 0 14-1 1 2 1 4 0 4-1 4-2 0-6 0-3 1-6 2-3 2-3 5 0 3 3 7l34 59q4-8 10-17 4-10 9-19 5-9 8-17 3-7 5-10 0 0 0-2 0-1 0-2 0-2-3-4-3-2-13-2-1 0-1-4 0-3 0-4 7 1 12 1 5 1 12 1 7 0 11 0 4-1 8-1 4 0 8-1 1 2 0 5 0 3 0 3-1 0-6 0-4 0-8 2-5 2-8 8-4 6-8 15-6 9-11 19-5 10-11 20-5 9-9 16-1 2-1 4 0 1 0 3 0 1 0 1 0 7 0 16 0 9 0 15 0 7 0 7 0 0 0 1 0 1 0 2 0 5 0 8 0 4 1 7 1 1 4 2 3 1 7 1 4 1 6 1 1 1 1 3 0 3-1 4-8-1-14-1-7 0-14 0-8 0-15 0-7 0-15 1 0-1 0-4 0-2 0-3 2 0 6-1 4 0 8-1 3-1 4-2 0-3 1-8 0-5 0-10zm150-50q0 0 0-1 0-3 0-6-1-4-2-6-1-4-6-5-5 0-7 0-1-1-1-3 0-3 1-3 9-1 18-2 8-2 15-4 1 0 2 3 1 3 1 3-1 2-2 6 0 5 0 10l0 52q0 2 0 7 0 6 2 11 0 3 5 4 5 0 7 0 2 0 2 0 0 1 1 2 0 1 0 1 0 1-1 2 0 2-1 2-7 0-14 2-7 2-13 3-5 2-5 2-1 0-1-1-1-2-1-3l0-11q0-1 0-1-1 0-1 0-3 3-8 7-6 4-13 6-7 3-13 3-10 0-16-5-6-5-9-12-3-7-4-16-1-8-1-16l0-31q0-2-1-6 0-4-1-7-2-4-7-5-5 0-7 0-1-1-1-3 0-3 1-3 9-1 18-2 9-2 15-4 1 0 2 2 1 2 1 4-1 1-1 6-1 5-1 10l0 36q0 20 6 29 6 9 19 9 5 0 10-2 5-2 9-6 3-3 3-6zm88-29q7 0 12 1 5 2 13 2 1 6 2 13 0 8 1 14 0 1-3 1-1 0-2 0-1 0-2-1-1-4-4-9-3-6-7-9-4-4-9-4-9 0-14 4-4 5-4 11 0 6 3 10 3 4 8 7 5 3 11 6 5 3 12 7 6 4 11 10 5 5 5 13 0 10-6 17-5 8-14 12-8 5-18 5-8 0-14-2-6-1-14-3-2-3-2-8-2-4-2-9-1-5-1-8 2-2 5-2 1 0 2 1 1 5 5 10 4 6 9 9 6 4 12 4 8 0 13-5 5-4 5-13 0-7-5-12-4-5-11-8-7-4-14-8-7-4-13-10-5-6-5-16 0-9 5-16 5-7 13-10 8-4 17-4zm116 0q5 0 9 2 4 3 6 5 1 2 1 3 0 2 0 4 0 7-3 10-3 3-5 3-3 0-5-2-2-2-4-3-2-1-4-2-2-1-5-1-5 0-10 4-4 5-7 10-2 5-2 8l0 38q0 5 0 10 0 5 1 8 0 1 5 2 4 1 9 1 5 1 7 1 0 1 1 3 0 3-1 4-8-1-16-1-7 0-14 0-8 0-14 0-6 0-14 1-1-1-1-4 0-2 1-3 2 0 5-1 4 0 7-1 3-1 4-2 0-3 1-8 0-5 0-10l0-46q0-2 0-6-1-4-1-6-1-3-5-4-3 0-7-1-3 0-4 0 0 0-1-3 0-2 1-3 9-1 18-4 9-3 16-7 2 0 2 2 1 2 1 2 0 1 0 6-1 5-1 10 0 6 0 7 0 1 0 1 0 0 0 0 3-6 8-12 4-6 10-10 6-5 11-5zm41-38q0-5 3-8 4-4 9-4 5 0 8 4 4 3 4 8 0 5-4 9-3 4-8 4-5 0-9-4-3-4-3-9zm23 117q0 5 0 10 0 5 1 8 1 1 4 2 3 1 6 1 4 1 6 1 0 1 0 3 0 3 0 4-8-1-14-1-5 0-12 0-8 0-13 0-6 0-13 1-2-1-1-4 0-2 1-3 1 0 5-1 3 0 7-1 3-1 3-2 1-3 1-8 0-5 0-10l0-46q0-2 0-6 0-4-1-6-1-3-4-4-4 0-7-1-4 0-5 0 0 0 0-3-1-2 0-3 10-1 19-4 9-3 16-7 1 0 2 2 1 2 1 2 0 1-1 5 0 3-1 7 0 3 0 4zm100-79q13 0 20 5 7 6 9 18 3 11 3 29l0 27q0 5 0 10 0 5 1 8 0 1 4 2 3 1 6 1 4 1 5 1 1 1 1 3 0 3-1 4-7-1-13-1-6 0-13 0-7 0-13 0-5 0-13 1-1-1-1-4 0-2 1-3 2 0 5-1 4 0 7-1 3-1 4-2 1-3 1-8 0-5 0-10l0-25q0-15-2-24-2-8-7-12-5-4-15-4-4 0-10 3-5 3-9 6-4 4-4 5l0 51q0 5 0 10 0 5 1 8 0 1 4 2 3 1 6 1 4 1 5 1 1 1 1 3 0 3-1 4-7-1-13-1-6 0-13 0-7 0-13 0-5 0-13 1-1-1-1-4 0-2 1-3 2 0 5-1 4 0 7-1 3-1 4-2 1-3 1-8 0-5 0-10l0-45q0-2 0-7 0-4-1-6-1-3-5-4-3 0-6-1-4 0-5 0 0 0-1-3 0-2 1-3 9-1 19-4 8-3 16-7 1 0 2 2 0 2 0 2 0 1 0 4 0 4-1 6 0 4 0 4 0 2 1 2 0 0 0-1 3-3 8-7 6-4 13-8 7-3 12-3zm110 1q7 0 13 4 6 4 10 12 4 8 4 17l0 50q0 5 2 8 1 4 5 4 4 0 6-2 2-1 2-1 1 0 1 0 0 1 0 2 0 2-1 4-1 2-5 4-3 2-7 4-3 2-6 2-5 0-10-6-4-5-5-10-1 0-5 3-3 3-8 6-5 3-9 5-5 2-8 2-12 0-20-8-9-8-9-20 0-8 4-13 5-5 9-7 6-2 15-5 9-3 16-6 8-3 11-4 2-1 3-2 0-1 0-4l0-7q0-5-3-11-2-5-7-9-5-3-11-3-6 0-9 4-3 4-4 11-3 12-12 12-4 0-6-4-2-3-2-6 0-1 1-3 0-3 1-3 3-4 11-9 6-5 15-8 9-3 18-3zm-13 95q4 0 9-2 5-2 9-5 3-2 3-3l0-33q-5 1-12 3-7 3-11 4-6 2-10 7-4 5-4 12 0 6 4 12 5 5 12 5z"/></g><path stroke="#c9a04e" stroke-width="3" d="M262 966H342M682 966H762"/></g></svg><div id="pintuIsi" class="kecil">Sekejap, sedang membuka daftar...</div></div>
+<div id="app" hidden>
+<header><div class="w"><svg xmlns="http://www.w3.org/2000/svg" viewBox="150 130 730 740" aria-hidden="true"><g transform="translate(-5 38) scale(1.01)"><use href="#h0" fill="#f8f3e6" transform="translate(464.649 415.269) scale(0.296)"/><use href="#h1" fill="#f8f3e6" transform="translate(152.906 657.377) scale(0.281)"/><path fill="#c9a04e" d="M842 770 C700 716 560 742 440 772 C340 797 250 800 168 762 C250 822 350 826 450 800 C580 766 700 748 842 770 Z"/></g></svg><div class="s"><small>Assalamualaikum</small><b>Nurwani</b></div>
+<button class="gear" data-a="tetapan" aria-label="Tetapan"><svg class="ic" width="25" height="25" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div></header>
+<main class="w" id="isi"></main>
+<nav><div class="w" id="nav"></div></nav>
+</div>
+<div id="tirai" hidden><div id="kertas" role="dialog" aria-modal="true" aria-labelledby="tj"></div></div>
+<div id="pesan" role="status" hidden></div>
+<script>
+var BLN=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+var TAB=[['aliran','Aliran','M3 7c4-4 7 4 11 0 3-3 5-1 7 0M3 13c4-4 7 4 11 0 3-3 5-1 7 0M3 19c4-4 7 4 11 0 3-3 5-1 7 0'],['bayaran','Bayaran','M4 6l1.5 1.5L8 5M4 13l1.5 1.5L8 12M12 6h8M12 13h8M12 19h8M4 19h3'],['dapur','Dapur','M5 9h14v8a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM2 11h3M19 11h3M4 6h16M12 3v3'],['tabung','Simpanan','M5 8h14v12H5zM8 8V5h8v3M10 12h4'],['ringkasan','Setahun','M4 20h16M6 20v-7M11 20V5M16 20v-10']];
+var D=null,T='',S={tab:'aliran',y:2026,m:12,yr:2026},F=null;
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function rm(n){n=Number(n||0);return (n<0?'\u2212':'')+'RM'+Math.abs(n).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function jum(a){return Math.round(a.reduce(function(s,r){return s+Number(r.jumlah||0)},0)*100)/100}
+function id(){return 'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
+function tkh(s){return s?(+s.slice(8))+' '+BLN[+s.slice(5,7)-1]+' '+s.slice(0,4):'Tanpa tarikh'}
+function norma(s){return String(s==null?'':s).replace(/rm|\s/gi,'').replace(/,(\d{1,2})(?=\+|$)/g,'.$1').replace(/,(?=\d{3}(\D|$))/g,'').replace(/\+$/,'')}
+function kira(s){s=norma(s);if(!s)return '';if(!/^(\d+\.?\d*|\.\d+)(\+(\d+\.?\d*|\.\d+))*$/.test(s))return NaN;return Math.round(s.split('+').reduce(function(a,b){return a+Number(b)},0)*100)/100}
+function pesan(t,batal){var p=$('pesan');p.textContent=t;if(batal){var b=document.createElement('button');b.textContent='Batal';b.onclick=function(){p.hidden=true;batal()};p.appendChild(b)}p.hidden=false;clearTimeout(pesan.t);pesan.t=setTimeout(function(){p.hidden=true},batal?5500:3200)}
+function ralat(e){return String(e&&e.message||e).replace(/^(Error|Exception):\s*/,'')}
+function panggil(nama,args,ok,gagal){
+  google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){
+    var m=ralat(e);
+    if(m.indexOf('SESI_TAMAT')>=0){tutup();T='';ingat('');mula('Sila masukkan PIN semula.');return}
+    if(!/^[A-Z][^\n]{3,90}\.$/.test(m)||/server|connect|network/i.test(m))m='Tidak berjaya. Semak internet dan cuba lagi.';
+    gagal?gagal(m):pesan(m)
+  })[nama].apply(null,args)
+}
+function ingat(t){try{t?localStorage.setItem('dm_sesi',t):localStorage.removeItem('dm_sesi')}catch(e){}}
+
+/* PIN */
+function pintu(ada,mesej){
+  $('app').hidden=true;$('pintu').hidden=false;
+  $('pintuIsi').innerHTML='<form id="fpin"><label for="pin">'+(ada?'Masukkan PIN':'Cipta PIN 6 angka untuk Nurwani')+'</label><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off">'+(ada?'':'<label for="pin2">Ulang PIN</label><input id="pin2" type="password" inputmode="numeric" maxlength="6" autocomplete="off">')+'<div class="salah" id="spin" role="alert">'+esc(mesej||'')+'</div><button class="btn" id="bpin">'+(ada?'Buka':'Simpan PIN')+'</button></form>';
+  $('fpin').onsubmit=function(e){e.preventDefault();
+    var p=$('pin').value;
+    if(!/^\d{6}$/.test(p)){$('spin').textContent='PIN mesti 6 angka.';return}
+    if(!ada&&p!==$('pin2').value){$('spin').textContent='PIN tidak sama. Cuba lagi.';return}
+    $('bpin').disabled=true;$('bpin').textContent='Sekejap...';
+    panggil(ada?'masuk':'ciptaPin',[p],function(t){T=t;ingat(t);muat()},function(m){$('spin').textContent=m;$('bpin').disabled=false;$('bpin').textContent=ada?'Buka':'Simpan PIN';$('pin').value=''})
+  }
+}
+function muat(){
+  $('pintuIsi').textContent='Sekejap, sedang membuka daftar...';
+  panggil('muatSemua',[T],function(d){var baru=!D;D=d;if(baru){S.y=S.yr=+d.hari.slice(0,4);S.m=+d.hari.slice(5,7)}$('pintu').hidden=true;$('app').hidden=false;lukis()},
+  function(m){$('pintuIsi').innerHTML='<div class="salah">'+esc(m)+'</div><button class="btn" id="lagi">Cuba lagi</button>';$('lagi').onclick=muat})
+}
+
+/* Kiraan */
+function kom(y,m){return D.komitmen.filter(function(r){return r.tahun===y&&r.bulan===m}).sort(function(a,b){return a.susunan-b.susunan})}
+function bayar(y,m){return kom(y,m).filter(function(r){return r.dibayar})}
+function awal(y,m){return y+'-'+('0'+m).slice(-2)}
+function belanja(y,m){return D.dapur.filter(function(r){return r.jenis==='Keluar'&&r.tarikh.slice(0,7)===awal(y,m)})}
+function jumBulan(y,m){return jum(bayar(y,m))+jum(belanja(y,m))}
+function baki(a){return Math.round(a.reduce(function(s,r){return s+(r.lain?0:r.jenis==='Masuk'?r.jumlah:-r.jumlah)},0)*100)/100}
+function kumpul(a,k){var o={};a.forEach(function(r){var n=r[k].trim(),q=n.toLowerCase();(o[q]=o[q]||{n:n,j:0}).j+=Number(r.jumlah||0)});return Object.keys(o).map(function(q){return o[q]}).filter(function(x){return x.j>0}).sort(function(a,b){return b.j-a.j})}
+function kosong(a){return a.filter(function(r){return r.jumlah===''}).length}
+function neg(n){return n<0?' neg':''}
+/* baki selepas setiap catatan, disusun yang terbaru di atas */
+function lejar(a){var b=0;return a.slice().sort(function(x,y){return x.tarikh.localeCompare(y.tarikh)}).map(function(r){if(!r.lain)b=Math.round((b+(r.jenis==='Masuk'?r.jumlah:-r.jumlah))*100)/100;return{r:r,b:b}}).reverse()}
+function indeks(y,m){return y*12+m}
+function kini(){return indeks(+D.hari.slice(0,4),+D.hari.slice(5,7))}
+
+/* Paparan */
+function bar(a){var mx=a.length?a[0].j:1;return a.map(function(x){return '<div class="bar"><div class="n"><span>'+esc(x.n)+'</span><b>'+rm(x.j)+'</b></div><i style="width:'+(x.j/mx*100)+'%"></i></div>'}).join('')}
+function pilihBulan(){var i=indeks(S.y,S.m);return '<div class="bln"><button data-a="bln" data-v="-1" aria-label="Bulan sebelum"'+(i<=indeks(2026,1)?' disabled':'')+'>‹</button><b>'+BLN[S.m-1]+' '+S.y+'</b><button data-a="bln" data-v="1" aria-label="Bulan seterusnya"'+(i>kini()?' disabled':'')+'>›</button></div>'}
+function barisK(r){return '<div class="b"><button class="tick" data-a="tanda" data-id="'+esc(r.id)+'" aria-pressed="'+r.dibayar+'" aria-label="Tanda bayar '+esc(r.kategori)+'"><span>✓</span></button><button class="isi" data-a="ubahK" data-id="'+esc(r.id)+'"><span class="nm">'+esc(r.kategori)+(r.catatan||/\+/.test(r.butiran)?'<small>'+esc([/\+/.test(r.butiran)?r.butiran:'',r.catatan].filter(Boolean).join(' · '))+'</small>':'')+'</span>'+(r.jumlah===''?'<span class="rm ko">Isi jumlah</span>':'<span class="rm">'+rm(r.jumlah)+'</span>')+'</button></div>'}
+function barisD(r,a,b){return '<div class="b"><button class="isi" data-a="'+a+'" data-id="'+esc(r.id)+'"><span class="nm">'+esc(a==='ubahD'?r.perkara:(r.catatan||'Duit '+r.jenis.toLowerCase()))+'<small>'+esc([r.tarikh?tkh(r.tarikh):'',a==='ubahD'?r.catatan:'',r.lain?'guna duit lain':'',b===undefined||r.lain?'':'baki\u00a0'+rm(b)].filter(Boolean).join(' · '))+'</small></span><span class="rm'+(r.jenis==='Masuk'?' in':'')+'">'+(r.jenis==='Masuk'?'+ ':'\u2212 ')+rm(r.jumlah)+'</span></button></div>'}
+function sen(a,kosong){return '<div class="sen">'+(a.length?a.join(''):'<div class="kos">'+kosong+'</div>')+'</div>'}
+var P={
+ aliran:function(){
+  var b=bayar(S.y,S.m),d=belanja(S.y,S.m),a=kumpul(b,'kategori');if(d.length)a.push({n:'Dapur',j:jum(d)});a.sort(function(x,y){return y.j-x.j});
+  var belum=kom(S.y,S.m).filter(function(r){return !r.dibayar}).sort(function(x,y){return (x.jumlah==='')-(y.jumlah==='')}),py=S.m===1?S.y-1:S.y,pm=S.m===1?12:S.m-1;
+  return pilihBulan()+'<div class="kecil">Duit keluar bulan ini</div><div class="besar">'+rm(jumBulan(S.y,S.m))+'</div>'+(indeks(py,pm)>=indeks(2026,1)?'<div class="kecil">'+BLN[pm-1]+': '+rm(jumBulan(py,pm))+'</div>':'')
+  +'<h2>Ke mana duit pergi</h2>'+(a.length?bar(a):'<div class="kecil">Belum ada duit keluar. Tanda bayaran atau catat belanja dapur.</div>')
+  +(belum.length?'<h2>Belum dibayar</h2>'+sen(belum.map(barisK)):'')
+  +(d.length?'<h2>Belanja dapur bulan ini</h2>'+bar(kumpul(d,'perkara')):'')
+  +'<h2>Baki dapur</h2><div class="sen"><div class="b"><button class="isi" data-a="tab" data-v="dapur"><span class="nm">Duit dapur sekarang</span><span class="rm'+neg(baki(aktif()))+'">'+rm(baki(aktif()))+'</span></button></div></div>'},
+ bayaran:function(){
+  var k=kom(S.y,S.m),b=k.filter(function(r){return r.dibayar}),u=k.filter(function(r){return !r.dibayar});
+  return pilihBulan()+'<div class="kecil">Sudah dibayar '+b.length+' daripada '+k.length+'</div><div class="besar">'+rm(jum(b))+'</div><div class="kecil">Belum dibayar: '+(jum(u)||!kosong(u)?rm(jum(u)):'')+(kosong(u)?(jum(u)?' + ':'')+kosong(u)+' belum diisi jumlah':'')+'</div><div style="height:14px"></div>'+sen(k.map(barisK),'Tiada komitmen bulan ini.')+'<div class="dua"><button class="btn g" data-a="baruK">Tambah bayaran lain</button></div>'},
+ dapur:function(){
+  var a=lejar(aktif()),n=baki(aktif()),l=D.dapur.filter(function(r){return r.blok}),g={};
+  l.forEach(function(r){(g[r.blok]=g[r.blok]||[]).push(r)});
+  return '<div class="kecil">Baki duit dapur</div><div class="besar'+neg(n)+'">'+rm(n)+'</div>'+(n<0?'<div class="kecil">Terlebih belanja. Ada duit masuk yang belum dicatat?</div>':'')+'<div class="dua"><button class="btn" data-a="baruD" data-v="Keluar">Catat belanja</button><button class="btn g" data-a="baruD" data-v="Masuk">Duit masuk</button></div><h2>Catatan terkini</h2>'+sen(a.slice(0,S.semua?9999:40).map(function(x){return barisD(x.r,'ubahD',x.b)}),'Belum ada catatan.')+(a.length>40&&!S.semua?'<div class="dua"><button class="btn g" data-a="semua">Tunjuk semua</button></div>':'')
+  +(l.length?'<details><summary>Rekod lama 2026</summary><div class="kecil">Disimpan seperti dalam catatan asal, tidak dikira dalam baki sekarang.</div>'+Object.keys(g).sort().map(function(b){return '<h2>'+esc(b.replace(/^\d+\.\s*/,''))+'</h2>'+sen(g[b].map(function(r){return barisD(r,'ubahD')}))}).join('')+'</details>':'')},
+ tabung:function(){
+  var n=[];D.tabung.forEach(function(r){if(n.indexOf(r.tabung)<0)n.push(r.tabung)});
+  return '<div class="kecil">Duit yang disimpankan, berasingan daripada duit dapur.</div>'+(n.length?'':'<div style="height:14px"></div>'+sen([],'Belum ada simpanan.'))+n.map(function(t){var q=D.tabung.filter(function(r){return r.tabung===t}),a=lejar(q),n=baki(q);
+   return '<h2>'+esc(t)+'</h2><div class="besar'+neg(n)+'">'+rm(n)+'</div>'+(n<0?'<div class="kecil">Lebih daripada baki simpanan.</div>':'')+'<div class="dua"><button class="btn" data-a="baruT" data-t="'+esc(t)+'" data-v="Keluar">Duit keluar</button><button class="btn g" data-a="baruT" data-t="'+esc(t)+'" data-v="Masuk">Duit masuk</button></div>'+sen(a.map(function(x){return barisD(x.r,'ubahT',x.b)}))+'<button class="btn a" style="color:var(--g)" data-a="namaT" data-t="'+esc(t)+'">Tukar nama atau padam simpanan</button>'}).join('')+'<div class="dua"><button class="btn g" data-a="baruT" data-t="" data-v="Masuk">Simpanan baharu</button></div>'},
+ ringkasan:function(){
+  var y=S.yr,j=[],mx=1,i;for(i=1;i<=12;i++){j.push(jumBulan(y,i));mx=Math.max(mx,j[i-1])}
+  var lama=D.dapur.filter(function(r){return r.blok&&r.jenis==='Keluar'&&y===2026}),d=D.dapur.filter(function(r){return r.jenis==='Keluar'&&r.tarikh.slice(0,4)===String(y)}).concat(lama);
+  var a=kumpul(D.komitmen.filter(function(r){return r.tahun===y&&r.dibayar}),'kategori');if(d.length)a.push({n:'Dapur',j:jum(d)});a.sort(function(x,z){return z.j-x.j});
+  var n=j.filter(function(x){return x>0}).length;
+  return '<div class="bln"><button data-a="thn" data-v="-1" aria-label="Tahun sebelum"'+(y<=2026?' disabled':'')+'>‹</button><b>'+y+'</b><button data-a="thn" data-v="1" aria-label="Tahun seterusnya"'+(y>=Math.floor((kini()-1)/12)?' disabled':'')+'>›</button></div><div class="kecil">Duit keluar setahun</div><div class="besar">'+rm(jum(a.map(function(x){return{jumlah:x.j}})))+'</div>'
+  +(n?'<h2>Ikut bulan</h2><div class="kecil">Tekan bulan untuk lihat butiran.</div><div class="car">'+j.map(function(x,q){return '<button data-a="ke" data-v="'+(q+1)+'" aria-label="'+BLN[q]+' '+rm(x)+'" class="'+(x===mx?'on':'')+'"><i style="height:'+(x/mx*120)+'px"></i><span class="j">'+BLN[q].slice(0,3)+'</span><span class="p">'+BLN[q][0]+'</span></button>'}).join('')+'</div><div class="kecil" style="margin-top:8px">Paling tinggi: '+BLN[j.indexOf(mx)]+', '+rm(mx)+'</div>':'')
+  +(lama.length?'<div class="kecil" style="margin-top:6px">Belanja dapur lama ('+rm(jum(lama))+') tiada tarikh, jadi dikira dalam jumlah setahun sahaja.</div>':'')
+  +'<h2>Ikut kategori</h2>'+(a.length?bar(a):'<div class="kecil">Belum ada rekod.</div>')+(d.length?'<h2>Belanja dapur paling banyak</h2>'+bar(kumpul(d,'perkara').slice(0,S.kedai?999:10))+(kumpul(d,'perkara').length>10&&!S.kedai?'<div class="dua"><button class="btn g" data-a="kedai">Tunjuk semua</button></div>':''):'')}
+};
+function aktif(){return D.dapur.filter(function(r){return !r.blok})}
+function lukis(){
+  $('isi').innerHTML=P[S.tab]();
+  $('nav').innerHTML=TAB.map(function(t){return '<button data-a="tab" data-v="'+t[0]+'"'+(S.tab===t[0]?' aria-current="page"':'')+'><svg class="ic" viewBox="0 0 24 24"><path d="'+t[2]+'"/></svg>'+t[1]+'</button>'}).join('')
+}
+
+/* Borang */
+function borang(o){
+  F=o;
+  $('kertas').innerHTML='<div class="atas"><h3 id="tj" tabindex="-1">'+esc(o.tajuk)+'</h3><button type="button" id="bb" data-a="tutup">Batal</button></div><form id="f">'+o.medan.map(function(m){
+    var v=esc(m.v),i='m_'+m.k;
+    if(m.j==='cek')return '<label class="cek"><input type="checkbox" id="'+i+'"'+(m.v?' checked':'')+'>'+esc(m.l)+'</label>';
+    if(m.j==='wang')return '<label for="'+i+'">'+esc(m.l)+'</label><div class="jm"><input id="'+i+'" inputmode="decimal" autocomplete="off" value="'+v+'" placeholder="0.00"><button type="button" data-a="campur" data-v="'+i+'" aria-label="Campur jumlah lagi">+</button></div><div class="jum" id="'+i+'_j"></div>';
+    return '<label for="'+i+'">'+esc(m.l)+'</label><input id="'+i+'" type="'+(m.j||'text')+'"'+(m.j==='password'?' inputmode="numeric" maxlength="6"':' maxlength="'+(m.h||100)+'"')+' autocomplete="off" value="'+v+'">'+(m.cip&&m.cip.length?'<div class="cip">'+m.cip.map(function(c){return '<button type="button" data-a="cip" data-v="'+esc(c)+'" data-k="'+i+'">'+esc(c)+'</button>'}).join('')+'</div>':'')
+  }).join('')+'<div style="height:8px"></div>'+(o.padam?'<button type="button" class="btn a" id="bp">'+esc(o.lpadam||'Padam')+'</button>':'')+'<div class="kaki"><div class="salah" id="sf" role="alert"></div><div class="dua">'+(o.lagi?'<button type="button" class="btn g" id="bl">Simpan, tambah lagi</button>':'')+'<button class="btn" id="bf">Simpan</button></div></div></form>';
+  buka();
+  o.medan.forEach(function(m){if(m.j==='wang'){var e=$('m_'+m.k),f=function(){var n=kira(e.value);$('m_'+m.k+'_j').textContent=e.value.indexOf('+')>=0&&n===n&&n!==''?'Jumlah '+rm(n):''};e.oninput=f;f()}});
+  if(o.fokus)$('m_'+o.fokus).focus();
+  var mula=function(lagi){var h={},s='',el;
+    o.medan.forEach(function(m){var x=$('m_'+m.k);h[m.k]=m.j==='cek'?x.checked:x.value.trim();if(m.j==='wang'){h[m.k]=h[m.k].replace(/\s*\+\s*$/,'');var n=kira(h[m.k]);if(!s&&n!==n){s='Jumlah tidak sah. Contoh: 45.60 atau 700 + 200';el=x}else if(!s&&m.w&&n===''){s='Sila isi jumlah.';el=x}}else if(!s&&m.w&&!h[m.k]){s='Sila isi '+(m.e||m.l.toLowerCase())+'.';el=x}});
+    if(s){$('sf').textContent=s;el.focus();el.scrollIntoView({block:'center'});return}
+    hantar(o.simpan,h,lagi)};
+  $('f').onsubmit=function(e){e.preventDefault();mula()};if(o.lagi)$('bl').onclick=function(){mula(1)};
+  if(o.padam)$('bp').onclick=function(){var b=this;if(!b.dataset.y){b.dataset.y=1;b.textContent=o.sah||'Tekan sekali lagi untuk padam';b.classList.add('sah');setTimeout(function(){delete b.dataset.y;b.textContent=o.lpadam||'Padam';b.classList.remove('sah')},4000);return}hantar(o.padam)}
+}
+function sibuk(y){['bf','bl','bb','bp'].forEach(function(i){if($(i))$(i).disabled=y});if($('bf'))$('bf').textContent=y?'Menyimpan...':'Simpan'}
+function hantar(f,h,lagi){var o=F;sibuk(true);
+  var masa=setTimeout(function(){if(F===o){sibuk(false);$('sf').textContent='Lambat sangat. Semak internet, kemudian tekan Simpan semula.'}},30000);
+  /* siap: dipanggil bila pelayan sudah simpan. Borang lain yang sedang dibuka tidak diganggu. */
+  f(h,function(m){clearTimeout(masa);if(F!==o){pesan(m);return}$('sf').textContent=m;sibuk(false)},function(nota,lepas){clearTimeout(masa);if(F===o){tutup();lepas?lepas():lukis()}else lukis();if(nota)pesan(nota)},lagi)}
+var asal=null;
+function buka(){if($('tirai').hidden){var b=document.activeElement;asal=b&&b.dataset&&b.dataset.a?b.dataset:null}$('tirai').hidden=false;$('kertas').scrollTop=0;$('app').inert=true;$('tj').focus({preventScroll:true})}
+function tutup(){var a=asal;$('tirai').hidden=true;$('kertas').innerHTML='';F=null;$('app').inert=false;asal=null;
+  if(a)setTimeout(function(){if(!$('tirai').hidden)return;var b=[].find.call(document.querySelectorAll('#app [data-a="'+a.a+'"]'),function(x){return x.dataset.id===a.id&&x.dataset.v===a.v&&x.dataset.t===a.t});if(b)b.focus({preventScroll:true})},0)}
+function letak(j,r){var a=D[j],i=a.findIndex(function(x){return x.id===r.id});i<0?a.push(r):a[i]=r}
+function simpan(j,r,gagal,siap,nota,lepas){panggil('simpan',[T,j,r],function(x){letak(j,x);siap(nota&&nota(),lepas)},gagal)}
+function buang(j,i){return function(_,gagal,siap){panggil('padam',[T,j,i],function(){D[j]=D[j].filter(function(x){return x.id!==i});siap('Sudah dipadam.')},gagal)}}
+function notaDapur(){return 'Disimpan. Baki dapur '+rm(baki(aktif()))}
+function cari(j,i){return D[j].find(function(x){return x.id===i})}
+function gabung(a,b){return Object.assign({},a,b)}
+
+function bK(r,baru,tanda){borang({tajuk:baru?'Bayaran lain (sekali sahaja)':r.kategori+', '+BLN[r.bulan-1],fokus:baru?'kategori':r.jumlah===''?'butiran':'',medan:[{k:'kategori',l:'Nama bayaran',v:r.kategori,w:1,h:40},{k:'butiran',l:'Jumlah (RM)',v:r.butiran,j:'wang'},{k:'catatan',l:'Catatan',v:r.catatan},{k:'dibayar',l:'Sudah dibayar',v:r.dibayar||tanda,j:'cek'}],
+  simpan:function(h,g,s){if(h.butiran==='')h.dibayar=false;simpan('komitmen',gabung(r,h),g,s)},padam:baru?null:buang('komitmen',r.id)})}
+function bD(r,baru){var m=r.jenis==='Masuk',c=m?[]:kumpul(D.dapur.filter(function(x){return x.jenis==='Keluar'}).map(function(x){return{perkara:x.perkara,jumlah:1}}),'perkara').slice(0,6).map(function(x){return x.n});
+  var f=[{k:'perkara',l:m?'Perkara':'Kedai atau barang',v:r.perkara,w:1,h:60,cip:baru?c:[]},{k:'jumlah',l:'Jumlah (RM)',v:r.jumlah,j:'wang',w:1}];
+  if(!r.blok)f.push({k:'tarikh',l:'Tarikh',v:r.tarikh,j:'date',w:1});f.push({k:'catatan',l:'Catatan',v:r.catatan});if(!m)f.push({k:'lain',l:'Bayar guna duit lain (tidak tolak baki dapur)',v:r.lain,j:'cek'});
+  borang({tajuk:baru?(m?'Duit masuk dapur':'Catat belanja'):r.perkara,fokus:m&&baru?'jumlah':'',medan:f,lagi:baru&&!m,simpan:function(h,g,s,lagi){simpan('dapur',gabung(r,h),g,s,notaDapur,lagi?function(){lukis();bD(gabung(r,{id:id(),tarikh:h.tarikh}),1)}:null)},padam:baru?null:buang('dapur',r.id)})}
+function bT(r,baru){var f=[];if(!r.tabung)f.push({k:'tabung',l:'Nama simpanan',v:'',w:1,h:40});f.push({k:'jumlah',l:'Jumlah (RM)',v:r.jumlah,j:'wang',w:1},{k:'tarikh',l:'Tarikh',v:r.tarikh,j:'date',w:1},{k:'catatan',l:'Catatan',v:r.catatan});
+  borang({tajuk:r.tabung?r.tabung+': duit '+r.jenis.toLowerCase():'Simpanan baharu',fokus:baru?(r.tabung?'jumlah':'tabung'):'',medan:f,simpan:function(h,g,s){simpan('tabung',gabung(r,h),g,s)},padam:baru?null:buang('tabung',r.id)})}
+function tetapan(){
+  F=null;var k=D.kategori.slice().sort(function(a,b){return a.susunan-b.susunan});
+  $('kertas').innerHTML='<h3 id="tj" tabindex="-1">Tetapan</h3><b>Komitmen setiap bulan</b><div class="kecil" style="margin:4px 0 10px">Senarai ini disediakan sendiri setiap bulan baharu. Perubahan bermula bulan depan; bulan ini diubah di Bayaran.</div>'+sen(k.map(function(r){return '<div class="b"><button class="isi" data-a="ubahG" data-id="'+esc(r.id)+'"><span class="nm">'+esc(r.nama)+(r.aktif?'':'<small>Berhenti</small>')+'</span><span class="rm'+(r.biasa===''?' ko':'')+'">'+(r.biasa===''?'Berubah-ubah':rm(r.biasa))+'</span></button></div>'}),'Belum ada komitmen.')+'<div class="dua"><button class="btn g" data-a="baruG">Tambah komitmen</button></div><button class="btn g" data-a="pinB">Tukar PIN</button><button class="btn a" data-a="log">Log keluar</button><div class="kaki"><button class="btn" data-a="tutup">Tutup</button></div>';
+  buka()}
+function bG(r,baru){var h=function(x,buang,g,s){panggil('simpanKategori',[T,x,buang],function(d){D.kategori=d.kategori;D.komitmen=d.komitmen;s('',function(){lukis();tetapan()})},g)};
+  borang({tajuk:baru?'Komitmen baharu':r.nama,fokus:baru?'nama':'',medan:[{k:'nama',l:'Nama',v:r.nama,w:1,h:40},{k:'biasa',l:'Jumlah biasa (kosongkan jika berubah-ubah)',v:r.biasa,j:'wang'},{k:'aktif',l:'Masukkan dalam senarai setiap bulan',v:r.aktif,j:'cek'}],simpan:function(m,g,s){h(gabung(r,m),false,g,s)},padam:baru?null:function(_,g,s){h(r,true,g,s)}})}
+/* Bulan yang belum pernah dibuka diisi dengan senarai biasa. */
+function sediaBulan(){var y=S.y,m=S.m;if(y>=2027&&!kom(y,m).length&&indeks(y,m)<=kini()+1){pesan('Menyediakan '+BLN[m-1]+'...');panggil('sediakanBulan',[T,y,m],function(k){D.komitmen=k;$('pesan').hidden=true;lukis()})}}
+
+var A={
+ tab:function(b){S.tab=b.dataset.v;lukis();scrollTo(0,0)},
+ bln:function(b){var i=indeks(S.y,S.m)-1+Number(b.dataset.v),y=Math.floor(i/12),m=i%12+1;S.y=y;S.m=m;lukis();sediaBulan()},
+ thn:function(b){S.yr+=Number(b.dataset.v);lukis()},
+ ke:function(b){S.y=S.yr;S.m=Number(b.dataset.v);if(indeks(S.y,S.m)>kini())return;S.tab='aliran';lukis();scrollTo(0,0);sediaBulan()},
+ kedai:function(){S.kedai=1;lukis()},
+ semua:function(){S.semua=1;lukis()},
+ tanda:function(b){var r=cari('komitmen',b.dataset.id);if(r.jumlah===''){bK(r,0,true);return}if(r.tunggu)return;
+  var n=gabung(r,{dibayar:!r.dibayar});letak('komitmen',gabung(n,{tunggu:1}));lukis();
+  if(n.dibayar&&S.tab==='aliran')pesan(r.kategori+' ditanda sudah dibayar.',function(){var ulang=function(){var x=cari('komitmen',r.id);if(x.tunggu)setTimeout(ulang,300);else if(x.dibayar)A.tanda(b)};ulang()});
+  panggil('simpan',[T,'komitmen',n],function(x){letak('komitmen',x);lukis()},function(m){letak('komitmen',r);lukis();pesan(m)})},
+ ubahK:function(b){bK(cari('komitmen',b.dataset.id))},
+ baruK:function(){bK({id:id(),tahun:S.y,bulan:S.m,kategori:'',butiran:'',jumlah:'',dibayar:true,catatan:'',susunan:50},1)},
+ ubahD:function(b){bD(cari('dapur',b.dataset.id))},
+ baruD:function(b){bD({id:id(),tarikh:hari(),jenis:b.dataset.v,perkara:b.dataset.v==='Masuk'?'Duit dapur':'',jumlah:'',lain:false,catatan:'',blok:''},1)},
+ ubahT:function(b){bT(cari('tabung',b.dataset.id))},
+ baruT:function(b){bT({id:id(),tarikh:hari(),tabung:b.dataset.t,jenis:b.dataset.v,jumlah:'',catatan:''},1)},
+ namaT:function(b){var t=b.dataset.t;borang({tajuk:t,medan:[{k:'n',l:'Nama simpanan',v:t,w:1,h:40}],lpadam:'Padam simpanan ini',sah:'Semua rekodnya akan hilang. Tekan sekali lagi',simpan:function(h,g,s){panggil('namaTabung',[T,t,h.n],function(x){D.tabung=x;s()},g)},padam:function(_,g,s){panggil('padamTabung',[T,t],function(x){D.tabung=x;s('Sudah dipadam.')},g)}})},
+ tetapan:tetapan,ubahG:function(b){bG(cari('kategori',b.dataset.id))},
+ baruG:function(){bG({id:id(),nama:'',biasa:'',aktif:true,susunan:D.kategori.reduce(function(m,r){return Math.max(m,r.susunan)},0)+1},1)},
+ pinB:function(){borang({tajuk:'Tukar PIN',medan:[{k:'l',l:'PIN lama',v:'',j:'password',w:1,e:'PIN lama'},{k:'b',l:'PIN baharu (6 angka)',v:'',j:'password',w:1,e:'PIN baharu'}],simpan:function(h,g,s){panggil('tukarPin',[T,h.l,h.b],function(t){T=t;ingat(t);s('PIN sudah ditukar.')},g)}})},
+ log:function(){panggil('keluar',[T],function(){});T='';ingat('');D=null;tutup();pintu(true)},
+ tutup:tutup,
+ cip:function(b){$(b.dataset.k).value=b.dataset.v;$('m_jumlah').focus()},
+ campur:function(b){var e=$(b.dataset.v);e.value=e.value.replace(/[\s+]*$/,'');if(e.value)e.value+=' + ';e.focus()}
+};
+function hari(){var d=new Date();return awal(d.getFullYear(),d.getMonth()+1)+'-'+('0'+d.getDate()).slice(-2)}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b);else if(e.target===$('tirai')&&!F)tutup()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('tirai').hidden&&!($('bf')&&$('bf').disabled))tutup()});
+
+try{T=localStorage.getItem('dm_sesi')||''}catch(e){}
+function mula(mesej){$('app').hidden=true;$('pintu').hidden=false;$('pintuIsi').textContent='Sekejap, sedang membuka daftar...';
+  panggil('status',[T],function(s){s.sah?muat():pintu(s.adaPin,mesej)},function(m){$('pintuIsi').innerHTML='<div class="salah">'+esc(m)+'</div><button class="btn" id="lagi">Cuba lagi</button>';$('lagi').onclick=function(){mula(mesej)}})}
+/* App dibiarkan terbuka melepasi tengah malam: muat semula tarikh dan bulan. */
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&D&&T&&$('tirai').hidden&&hari()>D.hari){D=null;$('app').hidden=true;$('pintu').hidden=false;muat()}});
+T?muat():mula();
+</script>
+</body>
+</html>
